@@ -1,5 +1,18 @@
 {
   "pins": {
+    "git-hooks": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "cachix",
+        "repo": "git-hooks.nix"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "5c6bf7c418b4abf003e6d00d231e87f5e6ad5230",
+      "url": "https://github.com/cachix/git-hooks.nix/archive/5c6bf7c418b4abf003e6d00d231e87f5e6ad5230.tar.gz",
+      "hash": "sha256-CwC7f1DripMBQjB7BozobprSYiA8Cn9rz8vsBthWJwk="
+    },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-26.05",
