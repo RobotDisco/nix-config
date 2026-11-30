@@ -23,5 +23,7 @@ gh.run {
       enable = true;
       settings.ignore = [ "npins/*" ];
     };
+
+    reuse.enable = true;
   };
 }
