@@ -20,5 +20,5 @@ pkgs.mkShell {
   ]
   ++ hooks.enabledPackages;
 
-  shellHook = hooks.shellHook;
+  inherit (hooks) shellHook;
 }
