@@ -35,3 +35,23 @@ GitHub doesn't detect licenses via REUSE, so I also keep the LICENSE in the root
 For this rebuild, we will capture when the file first carried a copyright notice as we introduce them into the branch. If I am copying over a file from my main branch, we will treat the file as a continuation and denote the copyright years accordingly.
 Whenever we modify files, we will update the copyright range to reflect the year it was last updated as well.
 Our main branch uses 0BSD to operate as close to a global public domain as legally viable; we continue with that decision in our rebuild.
+
+* 0005 We will invoke undocumented third-party nix code to avoid flake input coupling
+:PROPERTIES:
+:DATE:     2026-11-29
+:END:
+The README for git-hooks.nix recommends importing ~(fetchTarball "github.com/cachix/git-hooks.nix")~, its top-level default.nix. However, this leverages =flake-compat=, so doing that will instantiate a second =nixpkgs= revision amongst other implicit inputs via =flake.lock=. By using, in this case, ~"${sources.git-hooks}/nix"~, we can pass in our own =nixpkgs= as managed by =npins=.
+
+We lose the guarantee of documented entry-points and flakes' standardised attribute sets, but we will not instantiate multiple revisions of =nixpkgs= or other imports.
+
+* 0006 We will restrict impure inputs to top-level nix entry-points like ~default.nix~ and ~shell.nix~
+:PROPERTIES:
+:DATE:     2026-11-29
+:END:
+One thing we lose by sticking to non-flakes in Nix is that we no longer have pure evaluation; we are allowed to pass in impure values like ~builtins.currentSystem~, ~builtins.getEnv~,  ~fetchGit~/~fetchTarball~ unpinned to specific content hashes, or ~<nixpkgs>~, all of which infer values from runtime.
+
+Because we want most of our nix logic to be testable and deterministic, we will not use these impure values in the majority of our nix code; values will always need to be passed in as import or function arguments.
+
+The one place where impure values or functions may be used is in entry-points like ~default.nix~ and ~shell.nix~, where it may be convenient to supply inferred values as defaults rather than always explicitly passing them in via nix command-line arguments.
+
+Generated .nix logic like ~npins/default.nix~ is exempt from this restriction as generated code would overwrite any of our modifications.
