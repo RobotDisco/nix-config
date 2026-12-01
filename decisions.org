@@ -90,3 +90,12 @@ We will enforce compliance tooling that gets checked automatically before any co
 3. We cap git commit body lines to 72 characters.
 4. We permit body-less commit messages, as those are allowed by the Conventional Commits standard.
 5. git title descriptions start lower-cased and do not end with punctuation.
+
+* 0009 Whenever possible, we enforce a line length of 80 characters
+:PROPERTIES:
+:DATE:     2026-11-30
+:END:
+
+This is a personal preference based on being a child of the 80s and early 90s.
+
+This purposely deviates from nixfmt's default length of 100 characters and will probably deviate from many other modern standards.

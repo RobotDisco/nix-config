@@ -18,7 +18,10 @@ gh.run {
 
   hooks = {
     deadnix.enable = true;
-    nixfmt.enable = true;
+    nixfmt = {
+      enable = true;
+      settings.width = 80;
+    };
     statix = {
       enable = true;
       settings.ignore = [ "npins/*" ];
