@@ -25,5 +25,7 @@ gh.run {
     };
 
     reuse.enable = true;
+
+    typos.enable = true;
   };
 }
