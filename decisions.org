@@ -55,3 +55,37 @@ Because we want most of our nix logic to be testable and deterministic, we will 
 The one place where impure values or functions may be used is in entry-points like ~default.nix~ and ~shell.nix~, where it may be convenient to supply inferred values as defaults rather than always explicitly passing them in via nix command-line arguments.
 
 Generated .nix logic like ~npins/default.nix~ is exempt from this restriction as generated code would overwrite any of our modifications.
+
+* 0007 We will enforce coding standards via pre-commit hooks
+:PROPERTIES:
+:DATE:     2026-11-30
+:END:
+We will enforce compliance tooling that gets checked automatically before any commit. This reduces toil and also provides us fast feedback, values 3 and 5 from decision 0001.
+
+1. If available, we run community-standard linting and formatting tools for every used language.
+2. We ensure that all files have an SPDX license header at the top.
+3. We do some checking for spelling mistakes.
+4. We attempt to reject secrets that have made it into potential git commits.
+5. We enforce some standards around git commits (see decision 0008).
+6. We don't allow excessively large files.
+7. We don't allow sets of files that are permitted under Linux' case-sensitivity but would be flattened by MacOS' case insensitivity.
+8. We detect lingering merge conflict markers that haven't been resolved from merges and rebasing.
+9. We do not run tools on auto-generated files if addressing them requires those files to be modified.
+
+** How to choose a hook
+1. Does it enforce established community standards for that language/format?
+2. Does it automate a check or boilerplate we want to make before every commit?
+3. Does it prevent issues that will cause friction in our development process?
+4. We avoid hooks that require network access as they are slow, error-prone and limit us to online environments.
+5. We prefer tools that minimise false positives.
+6. We ensure that tools do not overlap as to produce conflicting standards.
+
+* 0008 We enforce standards on our git commit messages
+:PROPERTIES:
+:DATE:     2026-11-30
+:END:
+
+1. As per decision 0003, we use conventional commits (https://www.conventionalcommits.org/en/v1.0.0/).
+2. We cap git commit titles to 50 characters.
+3. We cap git commit body lines to 72 characters.
+4. We permit body-less commit messages, as those are allowed by the Conventional Commits standard.
