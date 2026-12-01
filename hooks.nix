@@ -28,6 +28,10 @@ gh.run {
 
     gitleaks.enable = true;
 
+    check-added-large-files.enable = true;
+    check-case-conflicts.enable = true;
+    check-merge-conflicts.enable = true;
+
     typos.enable = true;
   };
 }
