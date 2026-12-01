@@ -26,6 +26,8 @@ gh.run {
 
     reuse.enable = true;
 
+    gitleaks.enable = true;
+
     typos.enable = true;
   };
 }
