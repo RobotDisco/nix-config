@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Gaelan D'costa <gaelan@fastmail.ca>
+# SPDX-License-Identifier: 0BSD
+
+[general]
+contrib = contrib-title-conventional-commits
+ignore = body-is-missing,body-min-length
+staged = true
+
+[title-max-length]
+line-length = 50
+
+[body-max-line-length]
+line-length = 72

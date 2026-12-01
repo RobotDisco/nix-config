@@ -27,6 +27,7 @@ gh.run {
     reuse.enable = true;
 
     gitleaks.enable = true;
+    gitlint.enable = true;
 
     check-added-large-files.enable = true;
     check-case-conflicts.enable = true;
