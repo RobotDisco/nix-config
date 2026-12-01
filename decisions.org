@@ -89,3 +89,4 @@ We will enforce compliance tooling that gets checked automatically before any co
 2. We cap git commit titles to 50 characters.
 3. We cap git commit body lines to 72 characters.
 4. We permit body-less commit messages, as those are allowed by the Conventional Commits standard.
+5. git title descriptions start lower-cased and do not end with punctuation.
