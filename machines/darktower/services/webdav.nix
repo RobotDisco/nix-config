@@ -20,7 +20,7 @@
     };
 
     forceSSL = true;
-    enableACME = true;
+    useACMEHost = "robot-disco.net";
   };
 
   virtualisation.oci-containers.containers = {

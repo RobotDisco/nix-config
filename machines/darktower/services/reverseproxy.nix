@@ -1,10 +1,19 @@
+{ config, robotdisco-secrets, ... }:
+
 {
+  age.secrets.acme.file = "${robotdisco-secrets}/acme.age";
+
   containers = {
     reverseproxy = {
       autoStart = true;
       privateNetwork = true;
       hostBridge = "br50";
       localAddress = "192.168.50.99/24";
+      # agenix decrypts on the host; expose the secret inside the container.
+      bindMounts.${config.age.secrets.acme.path} = {
+        hostPath = config.age.secrets.acme.path;
+        isReadOnly = true;
+      };
       config = {
         system.stateVersion = "21.05";
 
@@ -22,12 +31,15 @@
         security.acme = {
           acceptTerms = true;
           defaults = {
-            # credentialFiles = {
-            #   EASYDNS_KEY = "";
-            #   EASYDNS_TOKEN = "";
-            # };
-            # dnsProvider = "easydns";
+            environmentFile = config.age.secrets.acme.path;
+            dnsProvider = "easydns";
             email = "gdcosta+letsencrypt@gmail.com";
+          };
+          # One wildcard cert shared by every vhost (via useACMEHost),
+          # instead of a cert per subdomain.
+          certs."robot-disco.net" = {
+            domain = "*.robot-disco.net";
+            group = "nginx";
           };
         };
 

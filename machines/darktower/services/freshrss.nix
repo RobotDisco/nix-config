@@ -5,7 +5,7 @@
         proxyPass = "http://192.168.50.3:80";
       };
       forceSSL = true;
-      enableACME = true;
+      useACMEHost = "robot-disco.net";
     };
 
     postgresql.config.services.postgresql = {

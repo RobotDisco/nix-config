@@ -12,7 +12,7 @@
         proxyPass = "http://192.168.50.2:8000";
       };
       forceSSL = true;
-      enableACME = true;
+      useACMEHost = "robot-disco.net";
     };
 
     vaultwarden = {
